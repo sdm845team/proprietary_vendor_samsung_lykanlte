@@ -1,0 +1,9 @@
+service sec-camera-provider-3-0 /vendor/bin/hw/vendor.samsung.hardware.camera.provider@3.0-service
+    interface android.hardware.camera.provider@2.4::ICameraProvider legacy/0
+    interface android.hardware.camera.provider@2.5::ICameraProvider legacy/0
+    class hal
+    user cameraserver
+    group audio camera input drmrpc system media_rw sdcard_rw
+    ioprio rt 4
+    capabilities SYS_NICE
+    writepid /dev/cpuset/camera-daemon/tasks /dev/stune/foreground/tasks
